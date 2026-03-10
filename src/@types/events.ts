@@ -1,5 +1,4 @@
 import type { BiomeId } from "#enums/biome-id";
-import type { Challenges } from "#enums/challenges";
 import type { EventType } from "#enums/event-type";
 import type { ClassicFixedBossWaves } from "#enums/fixed-boss-waves";
 import type { MysteryEncounterTier } from "#enums/mystery-encounter-tier";
@@ -38,10 +37,19 @@ export interface EventWaveReward {
 }
 
 export type EventMusicReplacement = readonly [string, string];
+export type EventSpriteReplacement = readonly [string, string];
 
-export interface EventChallenge {
-  readonly challenge: Challenges;
-  readonly value: number;
+export interface EventSpriteOptions {
+  /**
+   * An Array of tuples [source, target] for replacing pokemon sprites during events.
+   * Format for both source and target is "speciesId[/formIndex]", where formIndex is optional and defaults to 0 if not provided.
+   */
+  readonly replacements: readonly EventSpriteReplacement[];
+  /**
+   * If true, any species not explicitly listed in the replacements array will be replaced with a random species.
+   * @defaultValue false
+   */
+  readonly fillRandom?: boolean;
 }
 
 export type EventWeatherPools = Readonly<Partial<Record<BiomeId, WeatherPool>>>;
@@ -67,6 +75,6 @@ export interface TimedEvent extends EventBanner {
   readonly classicWaveRewards?: readonly EventWaveReward[]; // Rival battle rewards
   readonly trainerShinyChance?: number; // Odds over 65536 of trainer mon generating as shiny
   readonly music?: readonly EventMusicReplacement[];
-  readonly dailyRunChallenges?: readonly EventChallenge[];
+  readonly sprites?: EventSpriteOptions;
   readonly dailyRunStartingItems?: readonly ModifierTypeKeys[];
 }
